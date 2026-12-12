@@ -20,7 +20,7 @@ def main():
 
     tools = []
 
-    tools = [{
+    read_file_tool = {
         "type": "function",
         "function": {
             "name": "read_file",
@@ -36,7 +36,9 @@ def main():
                 "required": ["file_path"]
             }
         }
-    }]
+    }
+
+    tools.append(read_file_tool)
 
     if not API_KEY:
         raise RuntimeError("OPENROUTER_API_KEY is not set. CodeCrafters sets it when you run `codecrafters test` or `codecrafters submit`. To run your program directly, set it to your own OpenRouter key.")
@@ -45,7 +47,8 @@ def main():
 
     chat = client.chat.completions.create(
         model=MODEL,
-        messages=[{"role": "user", "content": args.p, "tools": tools}],
+        messages=[{"role": "user", "content": args.p}],
+        tools=tools,
     )
 
     if not chat.choices or len(chat.choices) == 0:
