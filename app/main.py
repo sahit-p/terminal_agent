@@ -26,7 +26,7 @@ def main():
     read_file_tool = {
         "type": "function",
         "function": {
-            "name": "read_file",
+            "name": "Read",
             "description": "Read and return the contents of a file.",
             "parameters": {
                 "type": "object",
