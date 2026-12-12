@@ -2,6 +2,8 @@ import argparse
 import os
 import sys
 
+from pathlib import Path
+
 from openai import OpenAI
 
 # CodeCrafters sets OPENROUTER_API_KEY and OPENROUTER_BASE_URL when it runs your tests.
@@ -12,6 +14,9 @@ BASE_URL = os.getenv("OPENROUTER_BASE_URL", default="https://openrouter.ai/api/v
 # CodeCrafters sets OPENROUTER_MODEL to anthropic/claude-haiku-4.5 when it runs your tests. Locally, you can set it to any model.
 MODEL = os.getenv("OPENROUTER_MODEL", default="anthropic/claude-haiku-4.5")
 
+def read_file(file_path: str) -> str:
+    file_content = Path(file_path).read_text(encoding="utf-8")
+    return file_content
 
 def main():
     p = argparse.ArgumentParser()
