@@ -20,6 +20,9 @@ def main():
 
     tools = []
 
+    def read_file():
+        return ""
+
     read_file_tool = {
         "type": "function",
         "function": {
