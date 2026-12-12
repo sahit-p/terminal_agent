@@ -20,13 +20,10 @@ def main():
 
     tools = []
 
-    def read_file():
-        return ""
-
-    read_file_tool = {
+    tools = [{
         "type": "function",
         "function": {
-            "name": "Read",
+            "name": "read_file",
             "description": "Read and return the contents of a file.",
             "parameters": {
                 "type": "object",
@@ -39,9 +36,7 @@ def main():
                 "required": ["file_path"]
             }
         }
-    }
-
-    tools.append(read_file_tool)
+    }]
 
     if not API_KEY:
         raise RuntimeError("OPENROUTER_API_KEY is not set. CodeCrafters sets it when you run `codecrafters test` or `codecrafters submit`. To run your program directly, set it to your own OpenRouter key.")
