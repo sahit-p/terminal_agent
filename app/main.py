@@ -66,10 +66,10 @@ def main():
     print("Logs from your program will appear here!", file=sys.stderr)
 
     # TODO: Uncomment the following line to pass the first stage
-    tool_call = chat.choices[0].message.tool_calls[0].function
-    if tool_call:
-        if tool_call.name == "read_file":
-            file_path = json.loads(tool_call.arguments)["file_path"]
+    tool_calls = chat.choices[0].message.tool_calls
+    if tool_calls:
+        if tool_calls[0].function.name == "read_file":
+            file_path = json.loads(tool_calls[0].function.arguments)["file_path"]
             file_content = read_file(file_path)
             print(file_content)
     else:
