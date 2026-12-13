@@ -1,11 +1,13 @@
 import argparse
 import os
 import sys
-import re
+import json
 
+from dotenv import load_dotenv
 from pathlib import Path
-
 from openai import OpenAI
+
+load_dotenv()
 
 # CodeCrafters sets OPENROUTER_API_KEY and OPENROUTER_BASE_URL when it runs your tests.
 # To run your program locally, set OPENROUTER_API_KEY to your own OpenRouter key.
@@ -64,11 +66,11 @@ def main():
     print("Logs from your program will appear here!", file=sys.stderr)
 
     # TODO: Uncomment the following line to pass the first stage
-    print(chat.choices[0].message.content)
-    response = chat.choices[0].message
+    # print(chat.choices[0].message.content)
+    tool_call = chat.choices[0].message.tool_calls[0].function
 
-    if response.tool_calls[0].function == "read_file":
-        file_path = str(re.search('file_path"\\s*:\\s*"([^"]+)', response.tool_calls[0].function.arguments))
+    if tool_call.name == "read_file":
+        file_path = json.loads(tool_call.arguments)["file_path"]
         file_content = read_file(file_path)
         print(file_content)
 
