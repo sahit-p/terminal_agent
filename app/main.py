@@ -1,6 +1,7 @@
 import argparse
 import os
 import sys
+import re
 
 from pathlib import Path
 
@@ -63,8 +64,13 @@ def main():
     print("Logs from your program will appear here!", file=sys.stderr)
 
     # TODO: Uncomment the following line to pass the first stage
-    print(chat.choices[0].message.content)
+    # print(chat.choices[0].message.content)
+    response = chat.choices[0].message
 
+    if response.tool_calls.function == "read_file":
+        file_path = str(re.search('file_path"\s*:\s*"([^"]+)', response.tool_calls.function.arguments))
+        file_content = read_file(file_path)
+        print(file_content)
 
 if __name__ == "__main__":
     main()
