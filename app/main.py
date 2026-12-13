@@ -67,8 +67,8 @@ def main():
     # print(chat.choices[0].message.content)
     response = chat.choices[0].message
 
-    if response.tool_calls.function == "read_file":
-        file_path = str(re.search('file_path"\s*:\s*"([^"]+)', response.tool_calls.function.arguments))
+    if response.tool_calls[0].function == "read_file":
+        file_path = str(re.search('file_path"\s*:\s*"([^"]+)', response.tool_calls[0].function.arguments))
         file_content = read_file(file_path)
         print(file_content)
 
